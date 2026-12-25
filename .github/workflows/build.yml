@@ -7,8 +7,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o *.zip
-      - run: if [ -d "BoxHW" ]; then cp -rn BoxHW/* . && cp -rn BoxHW/.gitignore . 2>/dev/null || true; fi
+            - name: Unpack project archive if needed
+        run: |
+          if [ ! -d "app" ] && [ -f "BoxHW.zip" ]; then
+            unzip -o BoxHW.zip
+            if [ -d "BoxHW" ]; then
+              cp -rn BoxHW/* . && cp -rn BoxHW/.gitignore . 2>/dev/null || true
+            fi
+          fi
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        run: gradle :app:assembleDebug
+
         
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
