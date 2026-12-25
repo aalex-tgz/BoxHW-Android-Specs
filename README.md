@@ -8,7 +8,7 @@ Android hardware specifications and telemetry app built with Jetpack Compose and
 
 | Dashboard | Battery | SoC & GPU |
 | :---: | :---: | :---: |
-| <img src="1798234335063_100.PNG" width="100%" alt="BoxHW Dashboard screen" /> | <img src="1798235293723_100.PNG" width="100%" alt="BoxHW Battery screen" /> | <img src="1798234359188_100.PNG" width="100%" alt="BoxHW SoC and GPU screen" /> |
+| <img src="1798234335063_100.PNG" width="100%" alt="BoxHW Dashboard screen" /> | <img src="1798235293723_100.PNG" width="100%" alt="BoxHW Battery screen" /> | <img src="1798234342519_100.PNG" width="100%" alt="BoxHW SoC and GPU screen" /> |
 
 ## Support & Feedback
 
