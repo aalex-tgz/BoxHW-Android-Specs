@@ -1,13 +1,27 @@
 name: Build APK
-on: [push, pull_request, workflow_dispatch]
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - '*.png'
+      - '*.PNG'
+      - '*.jpg'
+      - 'docs/**'
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-            - name: Unpack project archive if needed
+
+      - name: Unpack project archive if needed
         run: |
           if [ ! -d "app" ] && [ -f "BoxHW.zip" ]; then
             unzip -o BoxHW.zip
@@ -28,13 +42,8 @@ jobs:
       - name: Build Debug APK
         run: gradle :app:assembleDebug
 
-        
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: 9.6.0 }
-      - run: gradle :app:assembleDebug :app:assembleRelease
-      - uses: actions/upload-artifact@v4
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
         with:
           name: boxhw-apks
           path: app/build/outputs/apk/**/*.apk
