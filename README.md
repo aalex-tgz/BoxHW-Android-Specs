@@ -2,8 +2,6 @@
 
 Android hardware specifications and telemetry app built with Jetpack Compose and Material 3 Expressive (`io.github.aalextgz.boxhw`). It is a modern app built by a young developer exploring hardware telemetry and clean UI design on Android.
 
-> **Note:** Both **Debug** and **Release** builds are available.
-
 ## Screenshots
 
 | Dashboard | Battery | SoC & GPU |
